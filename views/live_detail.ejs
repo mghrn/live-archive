@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= live.tour %> | LIVE ARCHIVE</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/lives" class="logo">✦ LIVE ARCHIVE</a>
+      <a href="/lives" class="btn btn-secondary">← MY TICKETS</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="page-heading">
+      <p class="eyebrow">YOUR LIVE MEMORY</p>
+      <h1>LIVE DETAILS<span class="accent">.</span></h1>
+      <p class="page-description">
+        ライブやフェスの思い出を振り返ろう。
+      </p>
+    </section>
+
+    <article class="detail-card">
+
+      <div class="ticket-top">
+        <span class="ticket-brand">✦ LIVE ARCHIVE</span>
+
+        <% if (live.status === "planned") { %>
+          <span class="status-badge planned">UPCOMING</span>
+        <% } else { %>
+          <span class="status-badge attended">ATTENDED</span>
+        <% } %>
+      </div>
+
+      <div class="ticket-content">
+
+        <!-- イベントの種類 -->
+        <% if (live.type === "festival") { %>
+          <span class="event-type festival-type">FESTIVAL</span>
+        <% } else { %>
+          <span class="event-type solo-type">SOLO LIVE</span>
+        <% } %>
+
+        <!-- メイン表示 -->
+        <% if (live.type === "festival") { %>
+
+          <p class="ticket-label">FESTIVAL NAME</p>
+
+          <h2 class="artist-name">
+            <%= live.tour %>
+          </h2>
+
+          <p class="tour-name">
+            MUSIC FESTIVAL
+          </p>
+
+        <% } else { %>
+
+          <p class="ticket-label">ARTIST</p>
+
+          <h2 class="artist-name">
+            <%= live.artist %>
+          </h2>
+
+          <p class="tour-name">
+            <%= live.tour %>
+          </p>
+
+        <% } %>
+
+        <span class="ticket-id">
+          TICKET NO. <%= String(live.id).padStart(4, "0") %>
+        </span>
+
+      </div>
+
+      <!-- フェスの場合のみ表示 -->
+      <% if (live.type === "festival") { %>
+        <div class="detail-row">
+          <span class="detail-label">
+            ARTISTS / 見たアーティスト
+          </span>
+
+          <% if (live.artist) { %>
+            <p class="detail-value"><%= live.artist %></p>
+          <% } else { %>
+            <p class="detail-value">
+              登録されていません。
+            </p>
+          <% } %>
+        </div>
+      <% } %>
+
+      <div class="detail-row">
+        <span class="detail-label">DATE / 開催日</span>
+        <p class="detail-value"><%= live.date %></p>
+      </div>
+
+      <div class="detail-row">
+        <span class="detail-label">VENUE / 会場</span>
+        <p class="detail-value"><%= live.venue %></p>
+      </div>
+
+      <div class="detail-row">
+        <span class="detail-label">SEAT / 座席・エリア</span>
+        <p class="detail-value"><%= live.seat || "未登録" %></p>
+      </div>
+
+      <div class="detail-row">
+        <span class="detail-label">SETLIST / セットリスト</span>
+
+        <% if (live.setlist) { %>
+          <p class="detail-value"><%= live.setlist %></p>
+        <% } else { %>
+          <p class="detail-value">
+            まだ登録されていません。
+          </p>
+        <% } %>
+      </div>
+
+      <div class="detail-row">
+        <span class="detail-label">MEMORIES / 感想・思い出</span>
+
+        <% if (live.memo) { %>
+          <p class="detail-value"><%= live.memo %></p>
+        <% } else { %>
+          <p class="detail-value">
+            まだ感想が登録されていません。
+          </p>
+        <% } %>
+      </div>
+
+      <div class="detail-row">
+        <span class="detail-label">RATING / お気に入り度</span>
+
+        <p class="detail-value">
+          <% if (live.rating > 0) { %>
+            <span style="color: #b49aff; font-size: 24px;">
+              <%= "★".repeat(live.rating) %>
+              <%= "☆".repeat(5 - live.rating) %>
+            </span>
+          <% } else { %>
+            未評価
+          <% } %>
+        </p>
+      </div>
+
+      <div class="detail-row">
+        <span class="detail-label">
+          FAVORITE / お気に入り登録
+        </span>
+
+        <p class="detail-value">
+          <% if (live.favorite) { %>
+            <span style="color: #ff8fb5;">
+              ♥ お気に入り
+            </span>
+          <% } else { %>
+            ♡ 未登録
+          <% } %>
+        </p>
+      </div>
+
+      <!-- 編集・削除 -->
+      <div class="detail-actions">
+
+        <a
+          href="/lives/<%= live.id %>/edit"
+          class="btn btn-primary"
+        >
+          ✎ EDIT TICKET
+        </a>
+
+        <a href="/lives" class="btn btn-secondary">
+          ← 一覧に戻る
+        </a>
+
+        <form
+          action="/lives/<%= live.id %>/delete"
+          method="POST"
+          onsubmit="return confirm('この記録を削除しますか？');"
+        >
+          <button type="submit" class="btn btn-danger">
+            DELETE
+          </button>
+        </form>
+
+      </div>
+
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>✦ LIVE ARCHIVE</p>
+    <span>COLLECT MOMENTS, NOT JUST TICKETS.</span>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EDIT TICKET | LIVE ARCHIVE</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/lives" class="logo">✦ LIVE ARCHIVE</a>
+      <a href="/lives" class="btn btn-secondary">← MY TICKETS</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="page-heading">
+      <p class="eyebrow">EDIT YOUR MEMORY</p>
+      <h1>EDIT TICKET<span class="accent">.</span></h1>
+      <p class="page-description">
+        ライブやフェスの記録を編集しよう。
+      </p>
+    </section>
+
+    <section class="form-card">
+
+      <form action="/lives/<%= live.id %>/update" method="POST">
+
+        <!-- イベントの種類 -->
+        <div class="form-group">
+          <label for="type">EVENT TYPE / イベントの種類 *</label>
+          <select id="type" name="type" class="form-control" required>
+            <option
+              value="solo"
+              <%= live.type === "solo" ? "selected" : "" %>
+            >
+              単独ライブ
+            </option>
+            <option
+              value="festival"
+              <%= live.type === "festival" ? "selected" : "" %>
+            >
+              フェス
+            </option>
+          </select>
+        </div>
+
+        <!-- アーティスト -->
+        <div class="form-group">
+          <label for="artist" id="artist-label">
+            ARTIST / アーティスト名 *
+          </label>
+
+          <textarea
+            id="artist"
+            name="artist"
+            class="form-control"
+            rows="3"
+            required
+          ><%= live.artist %></textarea>
+
+          <p id="artist-help" class="page-description">
+            単独ライブの場合はアーティスト名を入力してください。
+          </p>
+        </div>
+
+        <!-- イベント名 -->
+        <div class="form-group">
+          <label for="tour">EVENT NAME / ライブ・フェス名 *</label>
+          <input
+            type="text"
+            id="tour"
+            name="tour"
+            class="form-control"
+            value="<%= live.tour %>"
+            required
+          >
+        </div>
+
+        <!-- 開催日 -->
+        <div class="form-group">
+          <label for="date">DATE / 開催日 *</label>
+          <input
+            type="date"
+            id="date"
+            name="date"
+            class="form-control"
+            value="<%= live.date %>"
+            required
+          >
+        </div>
+
+        <!-- 会場 -->
+        <div class="form-group">
+          <label for="venue">VENUE / 会場 *</label>
+          <input
+            type="text"
+            id="venue"
+            name="venue"
+            class="form-control"
+            value="<%= live.venue %>"
+            required
+          >
+        </div>
+
+        <!-- 座席 -->
+        <div class="form-group">
+          <label for="seat">SEAT / 座席・エリア</label>
+          <input
+            type="text"
+            id="seat"
+            name="seat"
+            class="form-control"
+            value="<%= live.seat %>"
+          >
+        </div>
+
+        <!-- 参戦状況 -->
+        <div class="form-group">
+          <label for="status">STATUS / 参戦状況</label>
+          <select id="status" name="status" class="form-control">
+            <option
+              value="attended"
+              <%= live.status === "attended" ? "selected" : "" %>
+            >
+              参戦済み
+            </option>
+            <option
+              value="planned"
+              <%= live.status === "planned" ? "selected" : "" %>
+            >
+              参戦予定
+            </option>
+          </select>
+        </div>
+
+        <!-- セットリスト -->
+        <div class="form-group">
+          <label for="setlist">SETLIST / セットリスト</label>
+          <textarea
+            id="setlist"
+            name="setlist"
+            class="form-control"
+            rows="8"
+            placeholder="1行に1曲ずつ入力"
+          ><%= live.setlist %></textarea>
+        </div>
+
+        <!-- 感想 -->
+        <div class="form-group">
+          <label for="memo">MEMORIES / 感想・思い出</label>
+          <textarea
+            id="memo"
+            name="memo"
+            class="form-control"
+            rows="6"
+            placeholder="ライブやフェスの感想"
+          ><%= live.memo %></textarea>
+        </div>
+
+        <!-- お気に入り度 -->
+        <div class="form-group">
+          <label for="rating">RATING / お気に入り度</label>
+          <select id="rating" name="rating" class="form-control">
+            <% for (let i = 0; i <= 5; i++) { %>
+              <option
+                value="<%= i %>"
+                <%= live.rating === i ? "selected" : "" %>
+              >
+                <%= i === 0
+                  ? "未評価"
+                  : "★".repeat(i) + "☆".repeat(5 - i) + "（" + i + "）"
+                %>
+              </option>
+            <% } %>
+          </select>
+        </div>
+
+        <!-- お気に入り -->
+        <div class="form-group">
+          <label class="checkbox-label" for="favorite">
+            <input
+              type="checkbox"
+              id="favorite"
+              name="favorite"
+              <%= live.favorite ? "checked" : "" %>
+            >
+            ♥ お気に入りに登録する
+          </label>
+        </div>
+
+        <!-- ボタン -->
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            ✓ UPDATE TICKET
+          </button>
+
+          <a
+            href="/lives/<%= live.id %>"
+            class="btn btn-secondary"
+          >
+            CANCEL
+          </a>
+        </div>
+
+      </form>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>✦ LIVE ARCHIVE</p>
+    <span>COLLECT MOMENTS, NOT JUST TICKETS.</span>
+  </footer>
+
+  <!-- イベントの種類に合わせて入力欄を変更 -->
+  <script>
+    "use strict";
+
+    const typeSelect = document.getElementById("type");
+    const artistInput = document.getElementById("artist");
+    const artistLabel = document.getElementById("artist-label");
+    const artistHelp = document.getElementById("artist-help");
+
+    function updateArtistField() {
+      if (typeSelect.value === "festival") {
+        artistInput.required = false;
+
+        artistLabel.textContent =
+          "ARTISTS / 見たアーティスト（任意）";
+
+        artistInput.placeholder =
+          "見たアーティストを1行に1組ずつ入力";
+
+        artistHelp.textContent =
+          "フェスの場合は空欄でもOK！見たアーティストだけ記録できます。";
+
+      } else {
+        artistInput.required = true;
+
+        artistLabel.textContent =
+          "ARTIST / アーティスト名 *";
+
+        artistInput.placeholder =
+          "アーティスト名を入力";
+
+        artistHelp.textContent =
+          "単独ライブの場合はアーティスト名を入力してください。";
+      }
+    }
+
+    typeSelect.addEventListener("change", updateArtistField);
+    updateArtistField();
+  </script>
+
+</body>
+</html>
